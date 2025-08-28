@@ -304,8 +304,7 @@ const getsinglediamonds = async (req, res) => {
 
 }
 
-const API_URL = 'https://development-store-17.myshopify.com/api/2025-01/graphql.json';
-const STOREFRONT_ACCESS_TOKEN = '51af15efd62872ba7a16cd3b21e85b7c'
+const API_URL = process.env.API_URL
 
 const getBuilderdata = async (req, res) => {
     try {
@@ -373,7 +372,7 @@ const getBuilderdata = async (req, res) => {
                 },
                 {
                     headers: {
-                        'X-Shopify-Storefront-Access-Token': "8a3b6bcd012d6ef2712e92849495c497",
+                        'X-Shopify-Storefront-Access-Token': process.env.STOREFRONT_ACCESS_TOKEN,
                         'Content-Type': 'application/json',
                     }
                 }
@@ -479,7 +478,7 @@ const getCompletedata = async (req, res) => {
                 },
                 {
                     headers: {
-                        'X-Shopify-Storefront-Access-Token': "8a3b6bcd012d6ef2712e92849495c497",
+                        'X-Shopify-Storefront-Access-Token': process.env.STOREFRONT_ACCESS_TOKEN,
                         'Content-Type': 'application/json',
                     }
                 }
@@ -509,8 +508,7 @@ const getCompletedata = async (req, res) => {
 };
 
 const graphqlClient = async (query, variables = {}) => {
-    const API_URL = 'https://development-store-17.myshopify.com/admin/api/2025-01/graphql.json';
-    const ACCESS_TOKEN = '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';
+    const API_URL = process.env.API_URL
 
     try {
         const response = await axios.post(
@@ -519,7 +517,7 @@ const graphqlClient = async (query, variables = {}) => {
             {
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-Shopify-Access-Token': ACCESS_TOKEN,
+                    'X-Shopify-Access-Token': process.env.ACCESS_TOKEN,
                 },
             }
         );
