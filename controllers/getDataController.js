@@ -310,7 +310,10 @@ const getBuilderdata = async (req, res) => {
     try {
         const diamondId = req.query['diamond_id'];
         const productId = req.query['product_id'];
-
+        
+        console.log("diamondId",diamondId)
+        console.log("API_URL", API_URL)
+        
         let diamond = null;
         let product = null;
 
@@ -365,7 +368,7 @@ const getBuilderdata = async (req, res) => {
       `;
 
             const productResponse = await axios.post(
-                API_URL,
+                process.env.API_URL,
                 {
                     query,
                     variables: { id: `gid://shopify/ProductVariant/${productId}` },
