@@ -1,10 +1,13 @@
 var express = require('express');
-const { getFilter, getLabFilter, getNaturalFancyFilter, getGemstoneFilter, getLabFancyFilter, getOEFilter, getOELabFilter, getRingFilter, getLabRingFilter } = require('../controllers/getFilterController');
+const { getFilter, setFilter } = require('../controllers/getFilterController');
 
 //router object
 const router = express.Router();
 
 //routing
 router.get("/getfilter", getFilter);
+
+//routing
+router.get("/setfilter", setFilter);
 
 module.exports = router

@@ -311,9 +311,6 @@ const getBuilderdata = async (req, res) => {
         const diamondId = req.query['diamond_id'];
         const productId = req.query['product_id'];
         
-        console.log("diamondId",diamondId)
-        console.log("API_URL", API_URL)
-        
         let diamond = null;
         let product = null;
 
@@ -368,7 +365,7 @@ const getBuilderdata = async (req, res) => {
       `;
 
             const productResponse = await axios.post(
-                process.env.API_URL,
+                API_URL,
                 {
                     query,
                     variables: { id: `gid://shopify/ProductVariant/${productId}` },
@@ -380,6 +377,8 @@ const getBuilderdata = async (req, res) => {
                     }
                 }
             );
+
+            console.log("Dhruvin.........................", productResponse)
 
             product = productResponse?.data?.data?.node || null;
         }
@@ -511,11 +510,10 @@ const getCompletedata = async (req, res) => {
 };
 
 const graphqlClient = async (query, variables = {}) => {
-    const API_URL = process.env.API_URL
 
     try {
         const response = await axios.post(
-            API_URL,
+            process.env.ADMIN_API_URL,
             { query, variables },
             {
                 headers: {
